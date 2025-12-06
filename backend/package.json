@@ -9,7 +9,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "prisma": {
-    "seed": "node prisma/seeds/weatherParameterSeed.js"
+    "seed": "node prisma/seed.js"
   },
   "keywords": [],
   "author": "",

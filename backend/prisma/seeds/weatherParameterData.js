@@ -1,7 +1,3 @@
-import { PrismaClient } from "@prisma/client";
-
-const prisma = new PrismaClient();
-
 /**
  * - metricKey: what external systems will use
  * - providerTag: Aimpulse/DWD param-tag (used in Aimpulse requests as `param-tag`)
@@ -9,7 +5,7 @@ const prisma = new PrismaClient();
  * - description: copied from Aimpulse metadata
  * - category: matches the ParameterCategory enum in schema.prisma
  */
-const parameters = [
+const parameterData = [
   // --- Temperature ---
   {
     metricKey: "temperature_2m",
@@ -152,39 +148,4 @@ const parameters = [
   },
 ];
 
-async function main() {
-  console.log("Seeding WeatherParameter...");
-
-  for (const p of parameters) {
-    await prisma.weatherParameter.upsert({
-      where: { metricKey: p.metricKey },
-      update: {
-        providerTag: p.providerTag,
-        unit: p.unit,
-        description: p.description,
-        category: p.category,
-        isActive: true,
-      },
-      create: {
-        metricKey: p.metricKey,
-        providerTag: p.providerTag,
-        unit: p.unit,
-        description: p.description,
-        category: p.category,
-      },
-    });
-
-    console.log(`✔ Seeded ${p.metricKey} (${p.providerTag})`);
-  }
-
-  console.log("WeatherParameter seeding done.");
-}
-
-main()
-  .catch((e) => {
-    console.error("Seeding WeatherParameter failed:", e);
-    process.exit(1);
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+export default parameterData;
