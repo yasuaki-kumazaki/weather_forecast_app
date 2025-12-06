@@ -6,3 +6,32 @@ datasource db {
 generator client {
   provider = "prisma-client-js"
 }
+
+enum ParameterCategory {
+  TEMPERATURE
+  WIND
+  PRECIPITATION
+  CLOUDS
+  VISIBILITY
+  PRESSURE
+  RADIATION
+  WEATHER_CODE
+  OTHER
+}
+
+model WeatherParameter {
+  id          String            @id @default(cuid())
+  /// Key exposed to external systems, e.g. "temperature", "windSpeed"
+  metricKey   String            @unique
+  /// Aimpulse parameter tag, e.g. "dwdweather:ttt"
+  providerTag String            @unique
+  /// Unit as string, e.g. "K", "m/s", "%", "Pa"
+  unit        String?
+  /// Human-readable description, e.g. "TTT: temperature 2m above surface"
+  description String
+  category    ParameterCategory
+  isActive    Boolean           @default(true)
+
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
