@@ -86,14 +86,30 @@ The project uses two separate `.env` files to manage configuration: one for the 
     - **Username:** `weatherapp`
     - **Password:** `secret123`
 
-### Using the Prisma CLI
+### 📦 Prisma Commands (Local Development)
 
-You can run Prisma commands directly from the **root directory** of your project. The Prisma CLI will use the `DATABASE_URL` defined in the **`backend/.env`** file to connect to the containerized database exposed on `localhost`.
+Run the following commands from the **project root directory**:
+
+#### 🔧 Apply pending migrations
 
 ```bash
-# Example: Run pending migrations
 npx prisma migrate dev --schema=./backend/prisma/schema.prisma
+```
 
-# Example: Open Prisma Studio
+#### 🌱 Seed the database
+
+```bash
+npx prisma db seed --schema=./backend/prisma/schema.prisma
+```
+
+#### 🛠 Generate Prisma Client
+
+```bash
+npx prisma generate --schema=./backend/prisma/schema.prisma
+```
+
+#### 🔍 Open Prisma Studio (Database UI)
+
+```bash
 npx prisma studio --schema=./backend/prisma/schema.prisma
 ```

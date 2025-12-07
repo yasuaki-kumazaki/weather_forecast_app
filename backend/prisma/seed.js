@@ -1,12 +1,13 @@
 import prisma from "../config/prisma.js";
 
 import { seedWeatherParameters } from "./seeds/01_weatherParameters.seed.js";
+import { seedAdminRegions } from "./seeds/02_adminRegions.seed.js";
 
 async function main() {
   console.log("Starting database seeding...");
   await seedWeatherParameters(prisma);
+  await seedAdminRegions(prisma);
   //   await seedPostalRegions(prisma);
-  //   await seedAdminRegions(prisma);
   console.log("Seeding finished!");
 }
 

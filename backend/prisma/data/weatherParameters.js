@@ -5,7 +5,7 @@
  * - description: copied from Aimpulse metadata
  * - category: matches the ParameterCategory enum in schema.prisma
  */
-const parameterData = [
+const weatherParameters = [
   // --- Temperature ---
   {
     metricKey: "temperature_2m",
@@ -148,4 +148,4 @@ const parameterData = [
   },
 ];
 
-export default parameterData;
+export default weatherParameters;

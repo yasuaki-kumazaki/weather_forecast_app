@@ -1,11 +1,11 @@
-import parameterData from "./weatherParameterData.js";
+import weatherParameters from "../data/weatherParameters.js";
 
 export async function seedWeatherParameters(prisma) {
   console.log("Seeding weather parameters...");
   await prisma.weatherParameter.deleteMany();
   await prisma.weatherParameter.createMany({
-    data: parameterData,
+    data: weatherParameters,
     skipDuplicates: true,
   });
-  console.log(`Inserted ${parameterData.length} weather parameters`);
+  console.log(`Inserted ${weatherParameters.length} weather parameters`);
 }
