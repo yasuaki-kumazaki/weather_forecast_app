@@ -21,17 +21,32 @@ enum ParameterCategory {
 
 model WeatherParameter {
   id          String            @id @default(cuid())
-  /// Key exposed to external systems, e.g. "temperature", "windSpeed"
-  metricKey   String            @unique
-  /// Aimpulse parameter tag, e.g. "dwdweather:ttt"
-  providerTag String            @unique
-  /// Unit as string, e.g. "K", "m/s", "%", "Pa"
-  unit        String?
-  /// Human-readable description, e.g. "TTT: temperature 2m above surface"
-  description String
+  metricKey   String            @unique  // Key exposed to external systems, e.g. "temperature", "windSpeed"
+  providerTag String            @unique // Aimpulse parameter tag, e.g. "dwdweather:ttt"
+  unit        String?                   // Unit as string, e.g. "K", "m/s", "%", "Pa"
+  description String                    // Human-readable description, e.g. "TTT: temperature 2m above surface"
   category    ParameterCategory
   isActive    Boolean           @default(true)
 
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
+}
+
+model AdminRegion {
+  id           String        @id @default(cuid())
+  providerUuid String        @unique // Aimpulse region UUID
+  name         String                // Human-readable name, e.g. "Bremen", "Hamburg"
+  urlPart      String?               // URL-friendly slug from Aimpulse, e.g. "bremen-bremen", "hamburg"
+
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model PostalRegion {
+  id           String        @id @default(cuid())
+  providerUuid String        @unique // Aimpulse region UUID
+  name         String                // Human-readable name, e.g. "Bremen", "Hamburg"
+
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
 }
