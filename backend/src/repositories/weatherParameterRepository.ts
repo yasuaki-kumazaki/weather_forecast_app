@@ -1,0 +1,55 @@
+import { PrismaClient, WeatherParameter } from "@prisma/client";
+
+export interface WeatherParameterRepository {
+  findByMetricKey(metricKey: string): Promise<WeatherParameter | null>;
+  findByProviderTag(providerTag: string): Promise<WeatherParameter | null>;
+  findManyByMetricKeys(metricKeys: string[]): Promise<WeatherParameter[]>;
+  findAllActive(): Promise<WeatherParameter[]>;
+  findAll(): Promise<WeatherParameter[]>;
+}
+
+export class PrismaWeatherParameterRepository
+  implements WeatherParameterRepository
+{
+  private prisma: PrismaClient;
+
+  constructor(prismaClient: PrismaClient) {
+    this.prisma = prismaClient;
+  }
+
+  async findByMetricKey(metricKey: string): Promise<WeatherParameter | null> {
+    return this.prisma.weatherParameter.findUnique({
+      where: { metricKey },
+    });
+  }
+
+  async findByProviderTag(
+    providerTag: string
+  ): Promise<WeatherParameter | null> {
+    return this.prisma.weatherParameter.findUnique({
+      where: { providerTag },
+    });
+  }
+
+  async findManyByMetricKeys(
+    metricKeys: string[]
+  ): Promise<WeatherParameter[]> {
+    if (!metricKeys.length) return [];
+    return this.prisma.weatherParameter.findMany({
+      where: { metricKey: { in: metricKeys } },
+    });
+  }
+
+  async findAllActive(): Promise<WeatherParameter[]> {
+    return this.prisma.weatherParameter.findMany({
+      where: { isActive: true },
+      orderBy: { metricKey: "asc" },
+    });
+  }
+
+  async findAll(): Promise<WeatherParameter[]> {
+    return this.prisma.weatherParameter.findMany({
+      orderBy: { metricKey: "asc" },
+    });
+  }
+}
