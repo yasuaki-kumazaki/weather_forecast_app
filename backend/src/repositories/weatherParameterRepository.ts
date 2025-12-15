@@ -17,12 +17,14 @@ export class PrismaWeatherParameterRepository
     this.prisma = prismaClient;
   }
 
+  // get weather parameter metadata by metricKey for external systems
   async findByMetricKey(metricKey: string): Promise<WeatherParameter | null> {
     return this.prisma.weatherParameter.findUnique({
       where: { metricKey },
     });
   }
 
+  // get weather parameter metadata by providerTag for API client layer or service layer
   async findByProviderTag(
     providerTag: string
   ): Promise<WeatherParameter | null> {
