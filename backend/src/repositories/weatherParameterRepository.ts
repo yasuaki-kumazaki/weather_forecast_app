@@ -1,7 +1,10 @@
-import { PrismaClient, WeatherParameter } from "@prisma/client";
+import { PrismaClient, RegionLevel, WeatherParameter } from "@prisma/client";
 
 export interface WeatherParameterRepository {
-  findByMetricKey(metricKey: string): Promise<WeatherParameter | null>;
+  findByMetricKey(
+    metricKey: string,
+    regionLevel: RegionLevel
+  ): Promise<WeatherParameter | null>;
   findByProviderTag(providerTag: string): Promise<WeatherParameter | null>;
   findManyByMetricKeys(metricKeys: string[]): Promise<WeatherParameter[]>;
   findAllActive(): Promise<WeatherParameter[]>;
@@ -18,9 +21,17 @@ export class PrismaWeatherParameterRepository
   }
 
   // get weather parameter metadata by metricKey for external systems
-  async findByMetricKey(metricKey: string): Promise<WeatherParameter | null> {
+  async findByMetricKey(
+    metricKey: string,
+    regionLevel: RegionLevel
+  ): Promise<WeatherParameter | null> {
     return this.prisma.weatherParameter.findUnique({
-      where: { metricKey },
+      where: {
+        metricKey_regionLevel: {
+          metricKey,
+          regionLevel,
+        },
+      },
     });
   }
 
@@ -45,13 +56,13 @@ export class PrismaWeatherParameterRepository
   async findAllActive(): Promise<WeatherParameter[]> {
     return this.prisma.weatherParameter.findMany({
       where: { isActive: true },
-      orderBy: { metricKey: "asc" },
+      orderBy: [{ metricKey: "asc" }, { regionLevel: "asc" }], // Better sorting
     });
   }
 
   async findAll(): Promise<WeatherParameter[]> {
     return this.prisma.weatherParameter.findMany({
-      orderBy: { metricKey: "asc" },
+      orderBy: [{ metricKey: "asc" }, { regionLevel: "asc" }],
     });
   }
 }
