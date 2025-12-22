@@ -6,7 +6,7 @@
     "build": "tsc",
     "seed": "ts-node prisma/seed.ts",
     "start": "npm run build && npx prisma migrate deploy && npx prisma db seed && node dist/src/server.js",
-    "dev": "nodemon --watch src --exec ts-node src/server.ts",
+    "dev": "npx prisma generate --schema=./prisma/schema.prisma && nodemon -L --watch src --exec ts-node src/server.ts",
     "prisma:migrate": "prisma migrate dev --schema=./prisma/schema.prisma",
     "prisma:studio": "prisma studio --schema=./prisma/schema.prisma",
     "prisma:generate": "prisma generate --schema=./prisma/schema.prisma",
