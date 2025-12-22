@@ -19,9 +19,16 @@ enum ParameterCategory {
   OTHER
 }
 
+enum RegionLevel {
+  GPS
+  POSTAL
+  ADMIN
+}
+
 model WeatherParameter {
   id          String            @id @default(cuid())
-  metricKey   String            @unique  // Key exposed to external systems, e.g. "temperature", "windSpeed"
+  metricKey   String                    // Key exposed to external systems, e.g. "temperature", "windSpeed"
+  regionLevel RegionLevel
   providerTag String            @unique // Aimpulse parameter tag, e.g. "dwdweather:ttt"
   unit        String?                   // Unit as string, e.g. "K", "m/s", "%", "Pa"
   description String                    // Human-readable description, e.g. "TTT: temperature 2m above surface"
@@ -30,6 +37,9 @@ model WeatherParameter {
 
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
+
+  @@unique([metricKey, regionLevel])     // metricKey is unique per level
+  @@index([metricKey, regionLevel])
 }
 
 model AdminRegion {
