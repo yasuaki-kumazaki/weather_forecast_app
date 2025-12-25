@@ -12,6 +12,11 @@ services:
     depends_on:
       - postgres
 
+    command: npm run dev
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+
   postgres:
     image: postgres:15
     container_name: weather-postgres
