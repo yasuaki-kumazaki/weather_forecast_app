@@ -34,8 +34,8 @@ const postalClient = new AimpulseClient(
   process.env.AIMPULSE_API_KEY!
 );
 
-app.get("/debug/aimpulse/gps", async (_req, res) => {
-  const params = await gpsClient.fetchByGps({
+app.get("/debug/forecast/gps", async (_req, res) => {
+  const params = await gpsClient.fetchForecastByGps({
     lat: 53,
     lon: 9,
     providerTags: ["dwdweather:ttt"],
@@ -44,8 +44,8 @@ app.get("/debug/aimpulse/gps", async (_req, res) => {
   res.json(params);
 });
 
-app.get("/debug/aimpulse/postal", async (_req, res) => {
-  const params = await postalClient.fetchByPostalCode({
+app.get("/debug/forecast/postal", async (_req, res) => {
+  const params = await postalClient.fetchForecastByPostalRegion({
     stationUuid: "156e1afb-8b11-4950-b81d-02bc477a45f3",
     providerTags: ["dwdweatherpostal:ttt"],
     start: "P+1d", // next 24h
@@ -53,11 +53,33 @@ app.get("/debug/aimpulse/postal", async (_req, res) => {
   res.json(params);
 });
 
-app.get("/debug/aimpulse/admin", async (_req, res) => {
-  const params = await adminClient.fetchByAdminRegion({
+app.get("/debug/forecast/admin", async (_req, res) => {
+  const params = await adminClient.fetchForecastByAdminRegion({
     stationUuid: "a54bc1a1-b15f-4cff-88e7-f70c356fb64d",
     providerTags: ["dwdweatheradmin:ttt"],
     start: "P+7d", // next 7 days
+  });
+  res.json(params);
+});
+
+app.get("/debug/measurement/gps", async (_req, res) => {
+  const params = await gpsClient.fetchCurrentMeasurementByGps({
+    lat: 53,
+    lon: 9,
+  });
+  res.json(params);
+});
+
+app.get("/debug/measurement/postal", async (_req, res) => {
+  const params = await postalClient.fetchCurrentMeasurementByPostalRegion({
+    stationUuid: "156e1afb-8b11-4950-b81d-02bc477a45f3",
+  });
+  res.json(params);
+});
+
+app.get("/debug/measurement/admin", async (_req, res) => {
+  const params = await adminClient.fetchCurrentMeasurementByAdminRegion({
+    stationUuid: "a54bc1a1-b15f-4cff-88e7-f70c356fb64d",
   });
   res.json(params);
 });

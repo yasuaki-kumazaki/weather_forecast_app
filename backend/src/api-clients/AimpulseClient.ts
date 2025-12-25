@@ -1,6 +1,7 @@
 import { BaseClient } from "./BaseClient";
 import type {
   AdminForecastQuery,
+  AimpulseCurrentMeasurementItem,
   AimpulseForecastResponse,
   GpsForecastQuery,
   PostalForecastQuery,
@@ -13,7 +14,7 @@ export class AimpulseClient extends BaseClient {
     });
   }
 
-  fetchByGps(q: GpsForecastQuery): Promise<AimpulseForecastResponse> {
+  fetchForecastByGps(q: GpsForecastQuery): Promise<AimpulseForecastResponse> {
     return this.get<AimpulseForecastResponse>("/measurements", {
       latitude: q.lat,
       longitude: q.lon,
@@ -22,7 +23,9 @@ export class AimpulseClient extends BaseClient {
     });
   }
 
-  fetchByPostalCode(q: PostalForecastQuery): Promise<AimpulseForecastResponse> {
+  fetchForecastByPostalRegion(
+    q: PostalForecastQuery
+  ): Promise<AimpulseForecastResponse> {
     return this.get<AimpulseForecastResponse>("/measurements", {
       "station-uuid": q.stationUuid,
       "param-tag": q.providerTags,
@@ -30,11 +33,43 @@ export class AimpulseClient extends BaseClient {
     });
   }
 
-  fetchByAdminRegion(q: AdminForecastQuery): Promise<AimpulseForecastResponse> {
+  fetchForecastByAdminRegion(
+    q: AdminForecastQuery
+  ): Promise<AimpulseForecastResponse> {
     return this.get<AimpulseForecastResponse>("/measurements", {
       "station-uuid": q.stationUuid,
       "param-tag": q.providerTags,
       start: q.start,
+    });
+  }
+
+  // this returns all measurement parameters
+  // to retrieve target measurements, filter them with the descriptions
+  fetchCurrentMeasurementByGps(
+    q: GpsForecastQuery
+  ): Promise<AimpulseCurrentMeasurementItem[]> {
+    return this.get<AimpulseCurrentMeasurementItem[]>("/parameters", {
+      latitude: q.lat,
+      longitude: q.lon,
+      limit: q.limit ?? 114, // To fetch all measurement
+    });
+  }
+
+  fetchCurrentMeasurementByPostalRegion(
+    q: PostalForecastQuery
+  ): Promise<AimpulseCurrentMeasurementItem[]> {
+    return this.get<AimpulseCurrentMeasurementItem[]>("/parameters", {
+      "station-uuid": q.stationUuid,
+      limit: q.limit ?? 114,
+    });
+  }
+
+  fetchCurrentMeasurementByAdminRegion(
+    q: AdminForecastQuery
+  ): Promise<AimpulseCurrentMeasurementItem[]> {
+    return this.get<AimpulseCurrentMeasurementItem[]>("/parameters", {
+      "station-uuid": q.stationUuid,
+      limit: q.limit ?? 114,
     });
   }
 }
