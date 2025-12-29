@@ -49,7 +49,6 @@ export class MetadataController extends BaseController {
     const metricKeys = this.qStringArray(req, "metricKeys") ?? [];
 
     // Repo returns all active params; we filter + paginate in-memory.
-    // (Once you add DB-level pagination, this method can delegate to repo/service.)
     let items = await this.weatherParamsRepo.findAllActive();
 
     if (metricKeys.length > 0) {
