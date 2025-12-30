@@ -14,6 +14,14 @@ export function qInt(req: Request, key: string): number | undefined {
   return Number.isFinite(n) ? n : undefined;
 }
 
+export function qFloat(req: Request, key: string): number | undefined {
+  const raw = qString(req, key);
+  if (raw === undefined) return undefined;
+  const n = Number.parseFloat(raw);
+  if (!Number.isFinite(n)) return undefined;
+  return Math.round(n * 100) / 100; // round the input to 2 decimals
+}
+
 export function qStringArray(req: Request, key: string): string[] | undefined {
   const v = req.query[key];
   if (v === undefined || v === null) return undefined;

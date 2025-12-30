@@ -1,12 +1,19 @@
 import type { NextFunction, Request, RequestHandler, Response } from "express";
 import { buildPaginationMeta } from "./helpers/pagination";
-import { parsePagination, qInt, qString, qStringArray } from "./helpers/query";
+import {
+  parsePagination,
+  qFloat,
+  qInt,
+  qString,
+  qStringArray,
+} from "./helpers/query";
 import { sendError, sendOk, sendPaginated } from "./helpers/responses";
 import type { PaginatedOk } from "./types";
 
 export abstract class BaseController {
   protected qString = qString;
   protected qInt = qInt;
+  protected qFloat = qFloat;
   protected qStringArray = qStringArray;
   protected parsePagination = parsePagination;
 
