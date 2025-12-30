@@ -17,8 +17,8 @@ export type TimeRange =
 
 export type BaseAimpulseQuery = {
   metricKeys: string[];
-  page?: number;
-  limit?: number;
+  // page?: number;
+  // limit?: number;
 };
 
 export type ForecastQuery = BaseAimpulseQuery & LocationInput & TimeRange;
@@ -32,9 +32,9 @@ export interface MeasurementService {
   getMeasurements(query: MeasurementQuery): Promise<unknown>;
 }
 
-export type PaginatedResult<T = unknown> = {
-  items: T[];
-  total: number;
-  page: number;
-  limit: number;
-};
+// export type PaginatedResult<T = unknown> = {
+//   items: T[];
+//   total: number;
+//   page: number;
+//   limit: number;
+// };

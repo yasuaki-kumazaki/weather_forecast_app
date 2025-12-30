@@ -1,15 +1,15 @@
 import { $Enums } from "@prisma/client";
 
-export type MetadataQuery = {
-  q?: string | number;
-  page?: number;
-  limit?: number;
-};
+// export type MetadataQuery = {
+//   q?: string | number;
+//   page?: number;
+//   limit?: number;
+// };
 
 export interface MetadataService {
-  getWeatherParameters(query: MetadataQuery): Promise<unknown>;
-  getPostalRegions(query: MetadataQuery): Promise<unknown>;
-  getAdminRegions(query: MetadataQuery): Promise<unknown>;
+  getWeatherParameters(): Promise<unknown>;
+  getPostalRegions(): Promise<unknown>;
+  getAdminRegions(): Promise<unknown>;
 }
 
 export type WeatherParameterMetaResult = {
