@@ -101,23 +101,3 @@ export function parseTimeRange(args: {
 
   return { ok: true, range };
 }
-
-// Small type guard so controller can decide between ok() and paginated()
-export function isPaginatedResult(x: unknown): x is {
-  items: unknown[];
-  total: number;
-  page: number;
-  limit: number;
-} {
-  if (!x || typeof x !== "object") return false;
-  return (
-    "items" in x &&
-    "total" in x &&
-    "page" in x &&
-    "limit" in x &&
-    Array.isArray((x as any).items) &&
-    typeof (x as any).total === "number" &&
-    typeof (x as any).page === "number" &&
-    typeof (x as any).limit === "number"
-  );
-}

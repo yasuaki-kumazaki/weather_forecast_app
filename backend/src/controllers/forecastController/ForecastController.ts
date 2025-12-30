@@ -1,7 +1,8 @@
 import type { Request, Response } from "express";
 import { BaseController } from "../BaseController";
 
-import { isPaginatedResult, parseLocation, parseTimeRange } from "./helpers";
+import { isPaginatedResult } from "../helpers/pagination";
+import { parseLocation, parseTimeRange } from "./helpers";
 import type { AimpulseService, ForecastQuery, MeasurementQuery } from "./types";
 
 export class ForecastController extends BaseController {
