@@ -1,5 +1,6 @@
 import { Router } from "express";
-import { createForecastRoutes } from "./forecastRoutes";
+import { createAimpulseRoutes } from "./aimpulseRoutes";
+import { createMetadataRoutes } from "./metadataRoutes";
 
 export function createApiRouter() {
   const router = Router();
@@ -8,7 +9,8 @@ export function createApiRouter() {
     res.json({ ok: true });
   });
 
-  router.use("/", createForecastRoutes());
+  router.use("", createAimpulseRoutes());
+  router.use("/metadata", createMetadataRoutes());
 
   return router;
 }

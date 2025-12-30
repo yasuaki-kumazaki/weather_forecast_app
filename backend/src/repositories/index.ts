@@ -23,3 +23,9 @@ export const repositories: Repositories = {
   adminRegions: new PrismaAdminRegionRepository(prisma),
   postalRegions: new PrismaPostalRegionRepository(prisma),
 };
+
+export {
+  AdminRegionRepository,
+  PostalRegionRepository,
+  WeatherParameterRepository,
+};
