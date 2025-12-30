@@ -1,12 +1,12 @@
 import type { Request, Response } from "express";
-import { BaseController } from "../BaseController";
+import { BaseController } from "../../BaseController";
 
-import { isPaginatedResult } from "../helpers/pagination";
-import { parseLocation, parseTimeRange } from "./helpers";
-import type { AimpulseService, ForecastQuery, MeasurementQuery } from "./types";
+import { isPaginatedResult } from "../../helpers/pagination";
+import { parseLocation, parseTimeRange } from "../helpers";
+import type { ForecastQuery, ForecastService } from "../types";
 
 export class ForecastController extends BaseController {
-  constructor(private readonly aimpulseService: AimpulseService) {
+  constructor(private readonly forecastService: ForecastService) {
     super();
   }
 
@@ -57,7 +57,7 @@ export class ForecastController extends BaseController {
       ...tr.range,
     };
 
-    const result = await this.aimpulseService.getForecast(query);
+    const result = await this.forecastService.getForecast(query);
 
     if (isPaginatedResult(result)) {
       this.paginated(res, {
@@ -69,60 +69,6 @@ export class ForecastController extends BaseController {
           metricKeys,
           ...loc.location,
           ...tr.range,
-        },
-      });
-      return;
-    }
-
-    this.ok(res, result);
-  });
-
-  /**
-   * GET /measurements
-   * Query:
-   *  - metricKeys (repeatable) OR metricKeys[]=...
-   *  - postalCode | adminRegion | (lat+lon)
-   */
-  getMeasurements = this.handler(async (req: Request, res: Response) => {
-    const metricKeys = this.qStringArray(req, "metricKeys") ?? []; // can be empty
-
-    const postalCode = this.qString(req, "postalCode");
-    const adminRegion = this.qString(req, "adminRegion");
-    const lat = this.qFloat(req, "lat");
-    const lon = this.qFloat(req, "lon");
-
-    const loc = parseLocation({
-      postalCode,
-      adminRegion,
-      lat,
-      lon,
-      received: req.query,
-    });
-    if (!loc.ok) {
-      this.fail(res, loc.code, loc.message, 400, loc.details);
-      return;
-    }
-
-    const { page, limit } = this.parsePagination(req);
-
-    const query: MeasurementQuery = {
-      metricKeys,
-      page,
-      limit,
-      ...loc.location,
-    };
-
-    const result = await this.aimpulseService.getMeasurements(query);
-
-    if (isPaginatedResult(result)) {
-      this.paginated(res, {
-        items: result.items,
-        total: result.total,
-        page: result.page,
-        limit: result.limit,
-        filters: {
-          metricKeys,
-          ...loc.location,
         },
       });
       return;

@@ -15,17 +15,20 @@ export type TimeRange =
       to?: never;
     };
 
-export type BaseForecastQuery = {
+export type BaseAimpulseQuery = {
   metricKeys: string[];
   page?: number;
   limit?: number;
 };
 
-export type ForecastQuery = BaseForecastQuery & LocationInput & TimeRange;
-export type MeasurementQuery = BaseForecastQuery & LocationInput;
+export type ForecastQuery = BaseAimpulseQuery & LocationInput & TimeRange;
+export type MeasurementQuery = BaseAimpulseQuery & LocationInput;
 
-export interface AimpulseService {
+export interface ForecastService {
   getForecast(query: ForecastQuery): Promise<unknown>;
+}
+
+export interface MeasurementService {
   getMeasurements(query: MeasurementQuery): Promise<unknown>;
 }
 
