@@ -1,11 +1,5 @@
 import { $Enums } from "@prisma/client";
 
-// export type MetadataQuery = {
-//   q?: string | number;
-//   page?: number;
-//   limit?: number;
-// };
-
 export type WeatherParameterMetaResult = {
   id: string;
   metricKey: string;

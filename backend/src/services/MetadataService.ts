@@ -1,13 +1,10 @@
 import {
-  RegionMetaResult,
-  WeatherParameterMetaResult,
-} from "../controllers/metadataController/types";
-import {
   AdminRegionRepository,
   PostalRegionRepository,
   WeatherParameterRepository,
 } from "../repositories";
 import { BaseService } from "./BaseService";
+import { RegionMetaResult, WeatherParameterMetaResult } from "./types";
 
 export interface MetadataService {
   getAdminRegions(): Promise<RegionMetaResult[]>;
