@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { MetadataService } from "../../services";
-import { BaseController } from "../BaseController";
+import { BaseController } from "../baseController";
 import { RegionMetaResult, WeatherParameterMetaResult } from "./types";
 
 export class MetadataController extends BaseController {
