@@ -2,8 +2,8 @@ import {
   AdminRegionRepository,
   PostalRegionRepository,
   WeatherParameterRepository,
-} from "../repositories";
-import { BaseService } from "./BaseService";
+} from "../../repositories";
+import { BaseService } from "../BaseService";
 import { RegionMetaResult, WeatherParameterMetaResult } from "./types";
 
 export interface MetadataService {
