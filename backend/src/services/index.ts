@@ -1,5 +1,5 @@
 import { repositories } from "../repositories";
-import { MetadataService } from "./MetadataService";
+import { MetadataService } from "./metadataService";
 
 export interface Services {
   metadataService: MetadataService;

@@ -4,7 +4,7 @@ import {
   PostalRegionRepository,
   WeatherParameterRepository,
 } from "../repositories";
-import { BaseService } from "./BaseService";
+import { BaseService } from "./baseService";
 
 export interface MetadataService {
   getAdminRegions(): Promise<AdminRegion[]>;

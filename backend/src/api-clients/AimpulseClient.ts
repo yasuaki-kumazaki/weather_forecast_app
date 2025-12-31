@@ -1,4 +1,4 @@
-import { BaseClient } from "./BaseClient";
+import { BaseClient } from "./baseClient";
 import type {
   AdminForecastQuery,
   AimpulseCurrentMeasurementItem,
