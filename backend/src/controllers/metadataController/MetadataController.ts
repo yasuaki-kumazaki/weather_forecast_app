@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
-import { MetadataService } from "../../services/MetadataService";
+import { MetadataService } from "../../services";
 import { BaseController } from "../BaseController";
+import { RegionMetaResult, WeatherParameterMetaResult } from "./types";
 
 export class MetadataController extends BaseController {
   constructor(private readonly metadataService: MetadataService) {
@@ -8,48 +9,46 @@ export class MetadataController extends BaseController {
   }
 
   /**
-   * GET /metadata/weather-parameters
-   * Query:
-   *  - q?: string (optional prefix filter)
-   *  - page?: number
-   *  - limit?: number
-   *
-   * Returns paginated list of active weather parameters.
-   * Filters are echoed back in `filters`.
-   */
-  listWeatherParameters = this.handler(async (req: Request, res: Response) => {
-    const result = await this.metadataService.getWeatherParameters();
-    this.ok(res, result);
-  });
-
-  /**
    * GET /metadata/admin-regions
-   * Query:
-   *  - q?: string (optional prefix filter)
-   *  - page?: number
-   *  - limit?: number
-   *
-   * Returns paginated list of admin regions.
-   * Filters are echoed back in `filters`.
+   * Returns list of admin regions.
    */
   listAdminRegions = this.handler(async (req: Request, res: Response) => {
-    const result = await this.metadataService.getAdminRegions();
+    const rows = await this.metadataService.getAdminRegions();
+    const result: RegionMetaResult[] = rows.map((p) => ({
+      id: p.id,
+      name: p.name,
+    }));
 
     this.ok(res, result);
   });
 
   /**
    * GET /metadata/postal-regions
-   * Query:
-   *  - q?: number (optional prefix filter; useful to narrow/confirm postal codes)
-   *  - page?: number
-   *  - limit?: number
-   *
-   * Returns paginated list of postal regions (postal codes).
-   * Filters are echoed back in `filters`.
+   * Returns list of postal regions (postal codes).
    */
   listPostalRegions = this.handler(async (req: Request, res: Response) => {
-    const result = await this.metadataService.getPostalRegions();
+    const rows = await this.metadataService.getPostalRegions();
+    const result: RegionMetaResult[] = rows.map((p) => ({
+      id: p.id,
+      name: p.name,
+    }));
+
+    this.ok(res, result);
+  });
+
+  /**
+   * GET /metadata/weather-parameters
+   * Returns list of weather parameters.
+   */
+  listWeatherParameters = this.handler(async (req: Request, res: Response) => {
+    const rows = await this.metadataService.getWeatherParameters();
+    const result: WeatherParameterMetaResult[] = rows.map((p) => ({
+      id: p.id,
+      metricKey: p.metricKey,
+      unit: p.unit,
+      description: p.description,
+      category: p.category,
+    }));
 
     this.ok(res, result);
   });
