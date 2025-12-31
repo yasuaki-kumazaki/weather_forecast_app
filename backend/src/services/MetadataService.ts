@@ -1,9 +1,12 @@
 import {
-  // MetadataQuery,
   RegionMetaResult,
   WeatherParameterMetaResult,
 } from "../controllers/metadataController/types";
-import { repositories } from "../repositories";
+import {
+  AdminRegionRepository,
+  PostalRegionRepository,
+  WeatherParameterRepository,
+} from "../repositories";
 import { BaseService } from "./BaseService";
 
 export interface MetadataService {
@@ -13,9 +16,16 @@ export interface MetadataService {
 }
 
 export class MetadataService extends BaseService implements MetadataService {
+  constructor(
+    private readonly adminRegions: AdminRegionRepository,
+    private readonly postalRegions: PostalRegionRepository,
+    private readonly weatherParameters: WeatherParameterRepository
+  ) {
+    super();
+  }
   async getAdminRegions(): Promise<RegionMetaResult[]> {
     try {
-      const rows = await repositories.adminRegions.findAll();
+      const rows = await this.adminRegions.findAll();
 
       return rows.map((p) => ({
         id: p.id,
@@ -28,7 +38,7 @@ export class MetadataService extends BaseService implements MetadataService {
 
   async getPostalRegions(): Promise<RegionMetaResult[]> {
     try {
-      const rows = await repositories.postalRegions.findAll();
+      const rows = await this.postalRegions.findAll();
 
       return rows.map((p) => ({
         id: p.id,
@@ -41,7 +51,7 @@ export class MetadataService extends BaseService implements MetadataService {
 
   async getWeatherParameters(): Promise<WeatherParameterMetaResult[]> {
     try {
-      const rows = await repositories.weatherParameters.findAllMetricKeys();
+      const rows = await this.weatherParameters.findAllMetricKeys();
 
       return rows.map((p) => ({
         id: p.id,
