@@ -1,7 +1,6 @@
 import type { Request, Response } from "express";
+import { MetadataService } from "../../services/MetadataService";
 import { BaseController } from "../BaseController";
-// import { isPaginatedResult } from "../helpers/pagination";
-import { MetadataService } from "./types";
 
 export class MetadataController extends BaseController {
   constructor(private readonly metadataService: MetadataService) {
@@ -19,27 +18,7 @@ export class MetadataController extends BaseController {
    * Filters are echoed back in `filters`.
    */
   listWeatherParameters = this.handler(async (req: Request, res: Response) => {
-    // const { page, limit } = this.parsePagination(req);
-    // const q = this.qString(req, "q")?.trim().toLocaleLowerCase();
-    // const query: MetadataQuery = {
-    //   q,
-    //   page,
-    //   limit,
-    // };
-    // Repo returns all active params
     const result = await this.metadataService.getWeatherParameters();
-
-    // if (isPaginatedResult(result)) {
-    //   this.paginated(res, {
-    //     items: result.items,
-    //     total: result.total,
-    //     page: result.page,
-    //     limit: result.limit,
-    //     filters: { q: q || undefined },
-    //   });
-    //   return;
-    // }
-
     this.ok(res, result);
   });
 
@@ -54,26 +33,7 @@ export class MetadataController extends BaseController {
    * Filters are echoed back in `filters`.
    */
   listAdminRegions = this.handler(async (req: Request, res: Response) => {
-    // const { page, limit } = this.parsePagination(req);
-    // const q = this.qString(req, "q")?.trim().toLocaleLowerCase();
-    // const query: MetadataQuery = {
-    //   q,
-    //   page,
-    //   limit,
-    // };
-
     const result = await this.metadataService.getAdminRegions();
-
-    // if (isPaginatedResult(result)) {
-    //   this.paginated(res, {
-    //     items: result.items,
-    //     total: result.total,
-    //     page: result.page,
-    //     limit: result.limit,
-    //     filters: { q: q || undefined },
-    //   });
-    //   return;
-    // }
 
     this.ok(res, result);
   });
@@ -89,26 +49,7 @@ export class MetadataController extends BaseController {
    * Filters are echoed back in `filters`.
    */
   listPostalRegions = this.handler(async (req: Request, res: Response) => {
-    // const { page, limit } = this.parsePagination(req);
-    // const q = this.qInt(req, "q");
-    // const query: MetadataQuery = {
-    //   q,
-    //   page,
-    //   limit,
-    // };
-
     const result = await this.metadataService.getPostalRegions();
-
-    // if (isPaginatedResult(result)) {
-    //   this.paginated(res, {
-    //     items: result.items,
-    //     total: result.total,
-    //     page: result.page,
-    //     limit: result.limit,
-    //     filters: { q: q || undefined },
-    //   });
-    //   return;
-    // }
 
     this.ok(res, result);
   });

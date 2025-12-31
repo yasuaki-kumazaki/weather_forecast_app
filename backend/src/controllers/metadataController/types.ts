@@ -6,12 +6,6 @@ import { $Enums } from "@prisma/client";
 //   limit?: number;
 // };
 
-export interface MetadataService {
-  getWeatherParameters(): Promise<unknown>;
-  getPostalRegions(): Promise<unknown>;
-  getAdminRegions(): Promise<unknown>;
-}
-
 export type WeatherParameterMetaResult = {
   id: string;
   metricKey: string;
