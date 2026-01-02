@@ -52,6 +52,14 @@ export function createContainer() {
     postalRegionRepository,
     weatherParameterRepository
   );
+  const measurementService = new MeasurementService(
+    adminRegionRepository,
+    postalRegionRepository,
+    weatherParameterRepository,
+    aimpulseAdminClient,
+    aimpulsePostalClient,
+    aimpulseGpsClient
+  );
 
   /**
    * Forecast/Measurement are currently mocks in your repo (no constructor args).
@@ -59,8 +67,6 @@ export function createContainer() {
    *   new ForecastService({ aimpulseGpsClient, aimpulsePostalClient, aimpulseAdminClient, ...repos })
    */
   const forecastService = new ForecastService() as unknown as ForecastService;
-  const measurementService =
-    new MeasurementService() as unknown as MeasurementService;
 
   // --- controllers ---
   const metadataController = new MetadataController(metadataService);
