@@ -1,7 +1,6 @@
 import type { Request, Response } from "express";
 import { MetadataService } from "../../services";
 import { BaseController } from "../baseController";
-import { RegionMetaResult, WeatherParameterMetaResult } from "./types";
 
 export class MetadataController extends BaseController {
   constructor(private readonly metadataService: MetadataService) {
@@ -13,12 +12,7 @@ export class MetadataController extends BaseController {
    * Returns list of admin regions.
    */
   listAdminRegions = this.handler(async (req: Request, res: Response) => {
-    const rows = await this.metadataService.getAdminRegions();
-    const result: RegionMetaResult[] = rows.map((p) => ({
-      id: p.id,
-      name: p.name,
-    }));
-
+    const result = await this.metadataService.getAdminRegions();
     this.ok(res, result);
   });
 
@@ -27,12 +21,7 @@ export class MetadataController extends BaseController {
    * Returns list of postal regions (postal codes).
    */
   listPostalRegions = this.handler(async (req: Request, res: Response) => {
-    const rows = await this.metadataService.getPostalRegions();
-    const result: RegionMetaResult[] = rows.map((p) => ({
-      id: p.id,
-      name: p.name,
-    }));
-
+    const result = await this.metadataService.getPostalRegions();
     this.ok(res, result);
   });
 
@@ -41,15 +30,7 @@ export class MetadataController extends BaseController {
    * Returns list of weather parameters.
    */
   listWeatherParameters = this.handler(async (req: Request, res: Response) => {
-    const rows = await this.metadataService.getWeatherParameters();
-    const result: WeatherParameterMetaResult[] = rows.map((p) => ({
-      id: p.id,
-      metricKey: p.metricKey,
-      unit: p.unit,
-      description: p.description,
-      category: p.category,
-    }));
-
+    const result = await this.metadataService.getWeatherParameters();
     this.ok(res, result);
   });
 }

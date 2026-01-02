@@ -1,15 +1,15 @@
-import { AdminRegion, PostalRegion, WeatherParameter } from "@prisma/client";
 import {
   AdminRegionRepository,
   PostalRegionRepository,
   WeatherParameterRepository,
 } from "../repositories";
 import { BaseService } from "./baseService";
+import { RegionMetaResponse, WeatherParameterMetaResponse } from "./types";
 
 export interface MetadataService {
-  getAdminRegions(): Promise<AdminRegion[]>;
-  getPostalRegions(): Promise<PostalRegion[]>;
-  getWeatherParameters(): Promise<WeatherParameter[]>;
+  getAdminRegions(): Promise<RegionMetaResponse[]>;
+  getPostalRegions(): Promise<RegionMetaResponse[]>;
+  getWeatherParameters(): Promise<WeatherParameterMetaResponse[]>;
 }
 
 export class MetadataService extends BaseService implements MetadataService {
@@ -20,25 +20,36 @@ export class MetadataService extends BaseService implements MetadataService {
   ) {
     super();
   }
-  async getAdminRegions(): Promise<AdminRegion[]> {
+  async getAdminRegions(): Promise<RegionMetaResponse[]> {
     try {
-      return this.adminRegions.findAll();
+      const rows = await this.adminRegions.findAll();
+
+      return rows.map(({ id, name }) => ({ id, name }));
     } catch (err) {
       throw this.internalError("Failed to load admin regions.", err);
     }
   }
 
-  async getPostalRegions(): Promise<PostalRegion[]> {
+  async getPostalRegions(): Promise<RegionMetaResponse[]> {
     try {
-      return this.postalRegions.findAll();
+      const rows = await this.postalRegions.findAll();
+
+      return rows.map(({ id, name }) => ({ id, name }));
     } catch (err) {
       throw this.internalError("Failed to load admin regions.", err);
     }
   }
 
-  async getWeatherParameters(): Promise<WeatherParameter[]> {
+  async getWeatherParameters(): Promise<WeatherParameterMetaResponse[]> {
     try {
-      return this.weatherParameters.findAllMetricKeys();
+      const rows = await this.weatherParameters.findAllMetricKeys();
+      return rows.map(({ id, metricKey, unit, description, category }) => ({
+        id,
+        metricKey,
+        unit,
+        description,
+        category,
+      }));
     } catch (err) {
       throw this.internalError("Failed to load metric keys.", err);
     }
