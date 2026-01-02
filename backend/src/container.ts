@@ -55,6 +55,7 @@ export function createContainer() {
   const measurementService = new MeasurementService(
     adminRegionRepository,
     postalRegionRepository,
+    weatherParameterRepository,
     aimpulseAdminClient,
     aimpulsePostalClient,
     aimpulseGpsClient
