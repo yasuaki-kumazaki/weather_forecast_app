@@ -14,6 +14,13 @@ export type MeasurementResponse = {
   measurement: TimeseriesItem;
 };
 
+export type ForecastResponse = {
+  metricKey: string;
+  unit: string;
+  description: string;
+  forecast: TimeseriesItem[];
+};
+
 export type WeatherParameterMetaResponse = {
   id: string;
   metricKey: string;

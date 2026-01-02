@@ -49,7 +49,7 @@ export class PrismaWeatherParameterRepository
   ): Promise<WeatherParameter[]> {
     if (!metricKeys.length) return [];
     return this.prisma.weatherParameter.findMany({
-      where: { metricKey: { in: metricKeys } },
+      where: { metricKey: { in: metricKeys }, regionLevel: "GPS" },
     });
   }
 

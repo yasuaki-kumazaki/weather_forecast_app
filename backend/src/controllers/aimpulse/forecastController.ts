@@ -1,7 +1,5 @@
 import type { Request, Response } from "express";
 import { BaseController } from "../baseController";
-
-// import { isPaginatedResult } from "../../helpers/pagination";
 import { parseLocation, parseTimeRange } from "./helpers";
 import type { ForecastQuery, ForecastService } from "./types";
 
@@ -47,33 +45,13 @@ export class ForecastController extends BaseController {
       return;
     }
 
-    // const { page, limit } = this.parsePagination(req);
-
     const query: ForecastQuery = {
       metricKeys,
-      // page,
-      // limit,
       ...loc.location,
       ...tr.range,
     };
 
     const result = await this.forecastService.getForecast(query);
-
-    // if (isPaginatedResult(result)) {
-    //   this.paginated(res, {
-    //     items: result.items,
-    //     total: result.total,
-    //     page: result.page,
-    //     limit: result.limit,
-    //     filters: {
-    //       metricKeys,
-    //       ...loc.location,
-    //       ...tr.range,
-    //     },
-    //   });
-    //   return;
-    // }
-
     this.ok(res, result);
   });
 }
