@@ -19,7 +19,7 @@ export type AimpulseCurrentMeasurementItem = {
 };
 
 export type BaseForecastQuery = {
-  providerTags?: string[]; // for parameter tags, e.g. "dwdweather:ttt" for temperature 2m above surface
+  providerTag?: string; // for parameter tag, e.g. "dwdweather:ttt" for temperature 2m above surface
   start?: string; // for time duration, e.g. "P+1d" for the next 24h and "P+7d" for the next 7days
   end?: string;
   limit?: number;

@@ -17,7 +17,7 @@ export class AimpulseClient extends BaseClient {
       latitude: q.lat,
       longitude: q.lon,
       "station-uuid": q.stationUuid,
-      "param-tag": q.providerTags,
+      "param-tag": q.providerTag,
       start: q.start,
       end: q.end,
     });
