@@ -55,18 +55,18 @@ export function createContainer() {
   const measurementService = new MeasurementService(
     adminRegionRepository,
     postalRegionRepository,
+    aimpulseAdminClient,
+    aimpulsePostalClient,
+    aimpulseGpsClient
+  );
+  const forecastService = new ForecastService(
+    adminRegionRepository,
+    postalRegionRepository,
     weatherParameterRepository,
     aimpulseAdminClient,
     aimpulsePostalClient,
     aimpulseGpsClient
   );
-
-  /**
-   * Forecast/Measurement are currently mocks in your repo (no constructor args).
-   * When you implement them, switch to dependency injection:
-   *   new ForecastService({ aimpulseGpsClient, aimpulsePostalClient, aimpulseAdminClient, ...repos })
-   */
-  const forecastService = new ForecastService() as unknown as ForecastService;
 
   // --- controllers ---
   const metadataController = new MetadataController(metadataService);
