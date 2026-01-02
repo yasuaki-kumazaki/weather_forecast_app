@@ -18,24 +18,23 @@ export type AimpulseCurrentMeasurementItem = {
   lastReceived: string;
 };
 
-export type GpsForecastQuery = {
-  lat: number;
-  lon: number;
+export type BaseForecastQuery = {
   providerTags?: string[]; // for parameter tags, e.g. "dwdweather:ttt" for temperature 2m above surface
   start?: string; // for time duration, e.g. "P+1d" for the next 24h and "P+7d" for the next 7days
+  end?: string;
   limit?: number;
 };
 
-export type PostalForecastQuery = {
-  stationUuid: string;
-  providerTags?: string[];
-  start?: string;
-  limit?: number;
-};
+export type LocationInput =
+  | {
+      stationUuid: string;
+      lat?: never;
+      lon?: never;
+    }
+  | {
+      lat: number;
+      lon: number;
+      stationUuid?: never;
+    };
 
-export type AdminForecastQuery = {
-  stationUuid: string;
-  providerTags?: string[];
-  start?: string;
-  limit?: number;
-};
+export type ForecastQuery = LocationInput & BaseForecastQuery;
