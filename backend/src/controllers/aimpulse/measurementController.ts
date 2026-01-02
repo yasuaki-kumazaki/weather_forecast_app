@@ -1,7 +1,5 @@
 import type { Request, Response } from "express";
 import { BaseController } from "../baseController";
-
-// import { isPaginatedResult } from "../../helpers/pagination";
 import { parseLocation } from "./helpers";
 import type { MeasurementQuery, MeasurementService } from "./types";
 
@@ -35,31 +33,12 @@ export class MeasurementController extends BaseController {
       return;
     }
 
-    // const { page, limit } = this.parsePagination(req);
-
     const query: MeasurementQuery = {
       metricKeys,
-      // page,
-      // limit,
       ...loc.location,
     };
 
     const result = await this.measurementService.getMeasurements(query);
-
-    // if (isPaginatedResult(result)) {
-    //   this.paginated(res, {
-    //     items: result.items,
-    //     total: result.total,
-    //     page: result.page,
-    //     limit: result.limit,
-    //     filters: {
-    //       metricKeys,
-    //       ...loc.location,
-    //     },
-    //   });
-    //   return;
-    // }
-
     this.ok(res, result);
   });
 }
