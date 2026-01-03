@@ -9,6 +9,7 @@ import { ForecastService } from "./services/forecastService";
 import { MeasurementService } from "./services/measurementService";
 import { MetadataService } from "./services/metadataService";
 
+import { env } from "./config/env";
 import { ForecastController } from "./controllers/aimpulse/forecastController";
 import { MeasurementController } from "./controllers/aimpulse/measurementController";
 import { MetadataController } from "./controllers/metadataController/metadataController";
@@ -35,10 +36,10 @@ export function createContainer() {
   );
 
   // --- api clients (Aimpulse) ---
-  const apiKey = process.env.AIMPULSE_API_KEY ?? "";
-  const gpsBaseUrl = process.env.GPS_BASE_URL ?? "";
-  const postalBaseUrl = process.env.POSTAL_BASE_URL ?? "";
-  const adminBaseUrl = process.env.ADMIN_BASE_URL ?? "";
+  const apiKey = env.aimpulseApiKey ?? "";
+  const gpsBaseUrl = env.gpsBaseUrl ?? "";
+  const postalBaseUrl = env.postalBaseUrl ?? "";
+  const adminBaseUrl = env.adminBaseUrl ?? "";
 
   // NOTE: Aimpulse endpoints differ by region level (GPS / postal / admin),
   // so we build one client per base URL.

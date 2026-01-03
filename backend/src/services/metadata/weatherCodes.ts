@@ -59,9 +59,6 @@ export const WEATHER_CODES: ReadonlyArray<WeatherCodeMeta> = [
 export const WEATHER_CODE_BY_CODE: ReadonlyMap<number, WeatherCodeMeta> =
   new Map(WEATHER_CODES.map((x) => [x.code, x]));
 
-/**
- * Convenience formatter for APIs/UI. You can expose this in meta later if needed.
- */
 export function formatWeatherCode(code: number): string {
   const meta = WEATHER_CODE_BY_CODE.get(code);
   return meta ? meta.label : `Unknown (${Math.trunc(code)})`;
