@@ -24,6 +24,8 @@ import {
 import { WeatherRequest } from "./domain/request";
 import type { Mode } from "./domain/types";
 
+import { buildWeatherCodeLookup } from "./domain/weatherCodes";
+
 const API_BASE: string = import.meta.env.VITE_API_BASE_URL ?? "";
 const api = new ApiClient(API_BASE);
 
@@ -44,6 +46,19 @@ export default function App() {
     queryFn: () => api.getWeatherParameters(),
     retry: false,
   });
+
+  /** NEW: fetch weather codes */
+  const weatherCodesQuery = useQuery({
+    queryKey: ["weather-codes"],
+    queryFn: () => api.getWeatherCodes(),
+    retry: false,
+    staleTime: 1000 * 60 * 60 * 24, // 24h
+  });
+
+  const weatherCodeLookup = React.useMemo(() => {
+    const codes = weatherCodesQuery.data?.data;
+    return codes ? buildWeatherCodeLookup(codes) : undefined;
+  }, [weatherCodesQuery.data]);
 
   const currentLocation = React.useMemo(() => {
     if (locationMode === "gps") return new GpsLocation(lat, lon);
@@ -126,7 +141,11 @@ export default function App() {
                   {(dataQuery.error as Error).message}
                 </Text>
               ) : dataQuery.data ? (
-                <ResultView mode={submitted.mode} payload={dataQuery.data} />
+                <ResultView
+                  mode={submitted.mode}
+                  payload={dataQuery.data}
+                  weatherCodeLookup={weatherCodeLookup}
+                />
               ) : null}
             </Card>
           </Stack>

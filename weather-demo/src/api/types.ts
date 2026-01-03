@@ -30,3 +30,9 @@ export type MeasurementMetric = {
   description?: string;
   measurement: MeasurementPoint;
 };
+
+export type WeatherCodeMeta = {
+  code: number;
+  label: string;
+  category: string;
+};

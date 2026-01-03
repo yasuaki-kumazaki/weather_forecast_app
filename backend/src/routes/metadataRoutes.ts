@@ -8,12 +8,13 @@ export function createMetadataRoutes(controller: MetadataController) {
   /**
    * Metadata routes
    */
+  router.get("/admin-regions", controller.listAdminRegions.bind(controller));
+  router.get("/postal-regions", controller.listPostalRegions.bind(controller));
   router.get(
     "/weather-parameters",
     controller.listWeatherParameters.bind(controller)
   );
-  router.get("/admin-regions", controller.listAdminRegions.bind(controller));
-  router.get("/postal-regions", controller.listPostalRegions.bind(controller));
+  router.get("/weather-codes", controller.listWeatherCodes.bind(controller));
 
   return router;
 }
