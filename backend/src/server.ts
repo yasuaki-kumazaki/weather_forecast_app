@@ -26,6 +26,27 @@ app.use(errorHandler);
 
 const PORT = env.port;
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+});
+
+async function shutdown(signal: string) {
+  console.log(`[SHUTDOWN] ${signal}`);
+  server.close(async () => {
+    try {
+      await container.prisma.$disconnect();
+      console.log("[SHUTDOWN] Prisma disconnected");
+    } finally {
+      process.exit(0);
+    }
+  });
+}
+
+process.on("SIGINT", () => shutdown("SIGINT"));
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("unhandledRejection", (e) => {
+  console.error("[UNHANDLED_REJECTION]", e);
+});
+process.on("uncaughtException", (e) => {
+  console.error("[UNCAUGHT_EXCEPTION]", e);
 });
