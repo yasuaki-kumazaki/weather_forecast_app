@@ -33,4 +33,13 @@ export class MetadataController extends BaseController {
     const result = await this.metadataService.getWeatherParameters();
     this.ok(res, result);
   });
+
+  /**
+   * GET /metadata/weather-codes
+   * Returns list of weather codes.
+   */
+  listWeatherCodes = this.handler(async (req: Request, res: Response) => {
+    const result = await this.metadataService.getWeatherCodes();
+    this.ok(res, result);
+  });
 }

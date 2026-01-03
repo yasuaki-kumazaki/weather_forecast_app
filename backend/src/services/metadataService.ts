@@ -4,12 +4,14 @@ import {
   WeatherParameterRepository,
 } from "../repositories";
 import { BaseService } from "./baseService";
+import { WEATHER_CODES, WeatherCodeMeta } from "./metadata/weatherCodes";
 import { RegionMetaResponse, WeatherParameterMetaResponse } from "./types";
 
 export interface MetadataService {
   getAdminRegions(): Promise<RegionMetaResponse[]>;
   getPostalRegions(): Promise<RegionMetaResponse[]>;
   getWeatherParameters(): Promise<WeatherParameterMetaResponse[]>;
+  getWeatherCodes(): Promise<ReadonlyArray<WeatherCodeMeta>>;
 }
 
 export class MetadataService extends BaseService implements MetadataService {
@@ -53,5 +55,9 @@ export class MetadataService extends BaseService implements MetadataService {
     } catch (err) {
       throw this.internalError("Failed to load metric keys.", err);
     }
+  }
+
+  async getWeatherCodes(): Promise<ReadonlyArray<WeatherCodeMeta>> {
+    return WEATHER_CODES;
   }
 }
