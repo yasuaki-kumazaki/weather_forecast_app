@@ -1,4 +1,9 @@
-import type { ApiErr, ApiOk, WeatherParamMeta } from "./types";
+import {
+  type ApiErr,
+  type ApiOk,
+  type WeatherCodeMeta,
+  type WeatherParamMeta,
+} from "./types";
 
 export class ApiClient {
   private readonly baseUrl: string;
@@ -26,6 +31,10 @@ export class ApiClient {
 
   getWeatherParameters() {
     return this.getOk<WeatherParamMeta[]>("/metadata/weather-parameters");
+  }
+
+  getWeatherCodes() {
+    return this.getOk<WeatherCodeMeta[]>("/metadata/weather-codes");
   }
 
   getForecast(query: URLSearchParams) {

@@ -5,15 +5,18 @@ import {
   isMeasurementMetricArray,
 } from "../domain/guards";
 import type { Mode } from "../domain/types";
+import type { WeatherCodeLookup } from "../domain/weatherCodes";
 import { ForecastTable } from "./ForecastTable";
 import { MeasurementTable } from "./MeasurementTable";
 
 export function ResultView({
   mode,
   payload,
+  weatherCodeLookup,
 }: {
   mode: Mode;
   payload: ApiOk<unknown>;
+  weatherCodeLookup?: WeatherCodeLookup;
 }) {
   return (
     <Stack gap="sm" mt="sm">
@@ -31,9 +34,15 @@ export function ResultView({
       </Text>
 
       {mode === "current" && isMeasurementMetricArray(payload.data) ? (
-        <MeasurementTable metrics={payload.data} />
+        <MeasurementTable
+          metrics={payload.data}
+          weatherCodeLookup={weatherCodeLookup}
+        />
       ) : mode !== "current" && isForecastMetricArray(payload.data) ? (
-        <ForecastTable metrics={payload.data} />
+        <ForecastTable
+          metrics={payload.data}
+          weatherCodeLookup={weatherCodeLookup}
+        />
       ) : (
         <Code block>{JSON.stringify(payload.data, null, 2)}</Code>
       )}
