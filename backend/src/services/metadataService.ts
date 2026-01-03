@@ -64,6 +64,10 @@ export class MetadataService extends BaseService implements MetadataService {
     return data;
   }
 
+  async getWeatherCodes(): Promise<ReadonlyArray<WeatherCodeMeta>> {
+    return WEATHER_CODES;
+  }
+
   async fetchAdminRegionsFromProvider(): Promise<RegionMetaResponse[]> {
     try {
       const rows = await this.adminRegions.findAll();
@@ -99,9 +103,5 @@ export class MetadataService extends BaseService implements MetadataService {
     } catch (err) {
       throw this.internalError("Failed to load metric keys.", err);
     }
-  }
-
-  async getWeatherCodes(): Promise<ReadonlyArray<WeatherCodeMeta>> {
-    return WEATHER_CODES;
   }
 }
