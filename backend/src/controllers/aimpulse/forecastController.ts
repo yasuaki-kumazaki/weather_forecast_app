@@ -16,22 +16,24 @@ export class ForecastController extends BaseController {
    *  - (from+to) | timeDuration
    */
   getForecast = this.handler(async (req: Request, res: Response) => {
-    const metricKeys = this.qStringArray(req, "metricKeys") ?? [];
+    const raw = {
+      metricKeys: this.qStringArray(req, "metricKeys") ?? [],
 
-    const postalCode = this.qString(req, "postalCode");
-    const adminRegion = this.qString(req, "adminRegion");
-    const lat = this.qFloat(req, "lat");
-    const lon = this.qFloat(req, "lon");
+      postalCode: this.qString(req, "postalCode"),
+      adminRegion: this.qString(req, "adminRegion"),
+      lat: this.qFloat(req, "lat"),
+      lon: this.qFloat(req, "lon"),
 
-    const from = this.qString(req, "from");
-    const to = this.qString(req, "to");
-    const timeDuration = this.qString(req, "timeDuration");
+      from: this.qString(req, "from"),
+      to: this.qString(req, "to"),
+      timeDuration: this.qString(req, "timeDuration"),
+    };
 
     const loc = parseLocation({
-      postalCode,
-      adminRegion,
-      lat,
-      lon,
+      postalCode: raw.postalCode,
+      adminRegion: raw.adminRegion,
+      lat: raw.lat,
+      lon: raw.lon,
       received: req.query,
     });
     if (!loc.ok) {
@@ -39,19 +41,24 @@ export class ForecastController extends BaseController {
       return;
     }
 
-    const tr = parseTimeRange({ from, to, timeDuration, received: req.query });
+    const tr = parseTimeRange({
+      from: raw.from,
+      to: raw.to,
+      timeDuration: raw.timeDuration,
+      received: req.query,
+    });
     if (!tr.ok) {
       this.fail(res, tr.code, tr.message, 400, tr.details);
       return;
     }
 
     const query: ForecastQuery = {
-      metricKeys,
+      metricKeys: raw.metricKeys,
       ...loc.location,
       ...tr.range,
     };
 
     const result = await this.forecastService.getForecast(query);
-    this.ok(res, result);
+    this.okWithMeta(res, result, raw);
   });
 }
