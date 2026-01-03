@@ -14,18 +14,20 @@ export class MeasurementController extends BaseController {
    *  - postalCode | adminRegion | (lat+lon)
    */
   getMeasurements = this.handler(async (req: Request, res: Response) => {
-    const metricKeys = this.qStringArray(req, "metricKeys") ?? []; // can be empty
+    const raw = {
+      metricKeys: this.qStringArray(req, "metricKeys") ?? [], // can be empty
 
-    const postalCode = this.qString(req, "postalCode");
-    const adminRegion = this.qString(req, "adminRegion");
-    const lat = this.qFloat(req, "lat");
-    const lon = this.qFloat(req, "lon");
+      postalCode: this.qString(req, "postalCode"),
+      adminRegion: this.qString(req, "adminRegion"),
+      lat: this.qFloat(req, "lat"),
+      lon: this.qFloat(req, "lon"),
+    };
 
     const loc = parseLocation({
-      postalCode,
-      adminRegion,
-      lat,
-      lon,
+      postalCode: raw.postalCode,
+      adminRegion: raw.adminRegion,
+      lat: raw.lat,
+      lon: raw.lon,
       received: req.query,
     });
     if (!loc.ok) {
@@ -34,11 +36,11 @@ export class MeasurementController extends BaseController {
     }
 
     const query: MeasurementQuery = {
-      metricKeys,
+      metricKeys: raw.metricKeys,
       ...loc.location,
     };
 
     const result = await this.measurementService.getMeasurements(query);
-    this.ok(res, result);
+    this.okWithMeta(res, result, raw);
   });
 }
