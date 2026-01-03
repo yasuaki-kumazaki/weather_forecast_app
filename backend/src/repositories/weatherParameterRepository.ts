@@ -7,7 +7,7 @@ export interface WeatherParameterRepository {
   ): Promise<WeatherParameter | null>;
   findByProviderTag(providerTag: string): Promise<WeatherParameter | null>;
   findManyByMetricKeys(metricKeys: string[]): Promise<WeatherParameter[]>;
-  findAllActive(): Promise<WeatherParameter[]>;
+  findAllMetricKeys(): Promise<WeatherParameter[]>;
   findAll(): Promise<WeatherParameter[]>;
 }
 
@@ -49,14 +49,14 @@ export class PrismaWeatherParameterRepository
   ): Promise<WeatherParameter[]> {
     if (!metricKeys.length) return [];
     return this.prisma.weatherParameter.findMany({
-      where: { metricKey: { in: metricKeys } },
+      where: { metricKey: { in: metricKeys }, regionLevel: "GPS" },
     });
   }
 
-  async findAllActive(): Promise<WeatherParameter[]> {
+  async findAllMetricKeys(): Promise<WeatherParameter[]> {
     return this.prisma.weatherParameter.findMany({
-      where: { isActive: true },
-      orderBy: [{ metricKey: "asc" }, { regionLevel: "asc" }], // Better sorting
+      where: { regionLevel: "GPS" },
+      orderBy: { metricKey: "asc" },
     });
   }
 

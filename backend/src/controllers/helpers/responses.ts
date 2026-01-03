@@ -1,5 +1,5 @@
 import type { Response } from "express";
-import type { ApiErrorBody, ApiOk, PaginatedOk } from "../types";
+import type { ApiErrorBody, ApiOk } from "../types";
 
 export function sendOk<T>(
   res: Response,
@@ -9,13 +9,13 @@ export function sendOk<T>(
   return res.status(status).json({ ok: true, data });
 }
 
-export function sendPaginated<T, F extends Record<string, unknown>>(
-  res: Response,
-  payload: PaginatedOk<T, F>,
-  status = 200
-): Response<PaginatedOk<T, F>> {
-  return res.status(status).json(payload);
-}
+// export function sendPaginated<T, F extends Record<string, unknown>>(
+//   res: Response,
+//   payload: PaginatedOk<T, F>,
+//   status = 200
+// ): Response<PaginatedOk<T, F>> {
+//   return res.status(status).json(payload);
+// }
 
 export function sendError(
   res: Response,

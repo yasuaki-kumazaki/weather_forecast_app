@@ -1,21 +1,29 @@
 // forecastRoutes.ts (minimal & correct)
 import { Router } from "express";
-import { createControllers } from "../controllers";
+import { ForecastController } from "../controllers/aimpulse/forecastController";
+import { MeasurementController } from "../controllers/aimpulse/measurementController";
 
-export function createAimpulseRoutes() {
+export function createAimpulseRoutes(
+  forecastController: ForecastController,
+  measurementController: MeasurementController
+) {
   const router = Router();
 
   /**
    * Forecast route
    */
-  const { forecastController } = createControllers();
-  router.get("/forecast", forecastController.getForecast);
+  router.get(
+    "/forecast",
+    forecastController.getForecast.bind(forecastController)
+  );
 
   /**
    * Current measurement route
    */
-  const { measurementController } = createControllers();
-  router.get("/current-measurement", measurementController.getMeasurements);
+  router.get(
+    "/current-measurement",
+    measurementController.getMeasurements.bind(measurementController)
+  );
 
   return router;
 }

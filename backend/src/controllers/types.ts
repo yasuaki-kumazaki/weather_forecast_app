@@ -12,23 +12,23 @@ export type ApiErrorBody = {
   };
 };
 
-export type PaginationMeta = {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
-  hasNext: boolean;
-  hasPrev: boolean;
-  nextPage: number | null;
-  prevPage: number | null;
-};
+// export type PaginationMeta = {
+//   page: number;
+//   limit: number;
+//   total: number;
+//   totalPages: number;
+//   hasNext: boolean;
+//   hasPrev: boolean;
+//   nextPage: number | null;
+//   prevPage: number | null;
+// };
 
-export type PaginatedOk<
-  T,
-  F extends Record<string, unknown> = Record<string, unknown>
-> = {
-  ok: true;
-  data: T[];
-  meta: PaginationMeta;
-  filters: F;
-};
+// export type PaginatedOk<
+//   T,
+//   F extends Record<string, unknown> = Record<string, unknown>
+// > = {
+//   ok: true;
+//   data: T[];
+//   meta: PaginationMeta;
+//   filters: F;
+// };

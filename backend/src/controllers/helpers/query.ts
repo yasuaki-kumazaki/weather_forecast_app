@@ -42,34 +42,34 @@ export function qStringArray(req: Request, key: string): string[] | undefined {
   return undefined;
 }
 
-export type ParsedPagination = {
-  page: number;
-  limit: number;
-  offset: number;
-};
+// export type ParsedPagination = {
+//   page: number;
+//   limit: number;
+//   offset: number;
+// };
 
-export function parsePagination(
-  req: Request,
-  opts?: {
-    defaultPage?: number;
-    defaultLimit?: number;
-    maxLimit?: number;
-  }
-): ParsedPagination {
-  const defaultPage = opts?.defaultPage ?? 1;
-  const defaultLimit = opts?.defaultLimit ?? 20;
-  const maxLimit = opts?.maxLimit ?? 1000;
+// export function parsePagination(
+//   req: Request,
+//   opts?: {
+//     defaultPage?: number;
+//     defaultLimit?: number;
+//     maxLimit?: number;
+//   }
+// ): ParsedPagination {
+//   const defaultPage = opts?.defaultPage ?? 1;
+//   const defaultLimit = opts?.defaultLimit ?? 20;
+//   const maxLimit = opts?.maxLimit ?? 1000;
 
-  const pageRaw = qInt(req, "page");
-  const limitRaw = qInt(req, "limit");
+//   const pageRaw = qInt(req, "page");
+//   const limitRaw = qInt(req, "limit");
 
-  const page = pageRaw && pageRaw > 0 ? pageRaw : defaultPage;
-  const limit =
-    limitRaw && limitRaw > 0
-      ? Math.min(limitRaw, maxLimit)
-      : Math.min(defaultLimit, maxLimit);
+//   const page = pageRaw && pageRaw > 0 ? pageRaw : defaultPage;
+//   const limit =
+//     limitRaw && limitRaw > 0
+//       ? Math.min(limitRaw, maxLimit)
+//       : Math.min(defaultLimit, maxLimit);
 
-  const offset = (page - 1) * limit;
+//   const offset = (page - 1) * limit;
 
-  return { page, limit, offset };
-}
+//   return { page, limit, offset };
+// }

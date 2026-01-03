@@ -1,18 +1,19 @@
 // forecastRoutes.ts (minimal & correct)
 import { Router } from "express";
-import { createControllers } from "../controllers";
+import { MetadataController } from "../controllers/metadataController/metadataController";
 
-export function createMetadataRoutes() {
+export function createMetadataRoutes(controller: MetadataController) {
   const router = Router();
-
-  const { metadataController } = createControllers();
 
   /**
    * Metadata routes
    */
-  router.get("/weather-parameters", metadataController.listWeatherParameters);
-  router.get("/admin-regions", metadataController.listAdminRegions);
-  router.get("/postal-regions", metadataController.listPostalRegions);
+  router.get(
+    "/weather-parameters",
+    controller.listWeatherParameters.bind(controller)
+  );
+  router.get("/admin-regions", controller.listAdminRegions.bind(controller));
+  router.get("/postal-regions", controller.listPostalRegions.bind(controller));
 
   return router;
 }
