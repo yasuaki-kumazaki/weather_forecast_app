@@ -26,21 +26,31 @@ export class ForecastService extends BaseService implements ForecastService {
   }
 
   async getForecast(query: ForecastQuery): Promise<ForecastResponse[]> {
+    const regionLevel = query.adminRegion
+      ? "ADMIN"
+      : query.postalCode
+      ? "POSTAL"
+      : "GPS";
     const params = query.metricKeys?.length
       ? (
-          await this.weatherParameters.findManyByMetricKeys(query.metricKeys)
+          await this.weatherParameters.findManyByMetricKeys(
+            query.metricKeys,
+            regionLevel
+          )
         ).map((p) => ({
           metricKey: p.metricKey,
           providerTag: p.providerTag,
           unit: p.unit,
           description: p.description,
         }))
-      : (await this.weatherParameters.findAllMetricKeys()).map((p) => ({
-          metricKey: p.metricKey,
-          providerTag: p.providerTag,
-          unit: p.unit,
-          description: p.description,
-        }));
+      : (await this.weatherParameters.findAllMetricKeys(regionLevel)).map(
+          (p) => ({
+            metricKey: p.metricKey,
+            providerTag: p.providerTag,
+            unit: p.unit,
+            description: p.description,
+          })
+        );
     if (!params.length) {
       return [];
     }
