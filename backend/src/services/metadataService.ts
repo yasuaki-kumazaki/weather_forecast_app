@@ -1,9 +1,11 @@
+import { env } from "../config/env";
 import {
   AdminRegionRepository,
   PostalRegionRepository,
   WeatherParameterRepository,
 } from "../repositories";
 import { BaseService } from "./baseService";
+import { TtlCache } from "./cache/ttlCache";
 import { WEATHER_CODES, WeatherCodeMeta } from "./metadata/weatherCodes";
 import { RegionMetaResponse, WeatherParameterMetaResponse } from "./types";
 
@@ -22,7 +24,47 @@ export class MetadataService extends BaseService implements MetadataService {
   ) {
     super();
   }
-  async getAdminRegions(): Promise<RegionMetaResponse[]> {
+
+  private adminRegionsCache = new TtlCache<any[]>(
+    env.metadataCacheTtlSeconds * 1000
+  );
+
+  private postalRegionsCache = new TtlCache<any[]>(
+    env.metadataCacheTtlSeconds * 1000
+  );
+
+  private weatherParametersCache = new TtlCache<any[]>(
+    env.metadataCacheTtlSeconds * 1000
+  );
+
+  async getAdminRegions(): Promise<any[]> {
+    const cached = this.adminRegionsCache.get("adminRegions");
+    if (cached) return cached;
+
+    const data = await this.fetchAdminRegionsFromProvider();
+    this.adminRegionsCache.set("adminRegions", data);
+    return data;
+  }
+
+  async getPostalRegions(): Promise<any[]> {
+    const cached = this.postalRegionsCache.get("postalRegions");
+    if (cached) return cached;
+
+    const data = await this.fetchPostalRegionsFromProvider();
+    this.postalRegionsCache.set("postalRegions", data);
+    return data;
+  }
+
+  async getWeatherParameters(): Promise<any[]> {
+    const cached = this.weatherParametersCache.get("weatherParameters");
+    if (cached) return cached;
+
+    const data = await this.fetchWeatherParametersFromProvider();
+    this.weatherParametersCache.set("weatherParameters", data);
+    return data;
+  }
+
+  async fetchAdminRegionsFromProvider(): Promise<RegionMetaResponse[]> {
     try {
       const rows = await this.adminRegions.findAll();
 
@@ -32,7 +74,7 @@ export class MetadataService extends BaseService implements MetadataService {
     }
   }
 
-  async getPostalRegions(): Promise<RegionMetaResponse[]> {
+  async fetchPostalRegionsFromProvider(): Promise<RegionMetaResponse[]> {
     try {
       const rows = await this.postalRegions.findAll();
 
@@ -42,7 +84,9 @@ export class MetadataService extends BaseService implements MetadataService {
     }
   }
 
-  async getWeatherParameters(): Promise<WeatherParameterMetaResponse[]> {
+  async fetchWeatherParametersFromProvider(): Promise<
+    WeatherParameterMetaResponse[]
+  > {
     try {
       const rows = await this.weatherParameters.findAllMetricKeys();
       return rows.map(({ id, metricKey, unit, description, category }) => ({
