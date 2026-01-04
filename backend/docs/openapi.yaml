@@ -1,0 +1,209 @@
+openapi: 3.0.3
+info:
+  title: Weather Forecast Integration API
+  version: "1.0"
+  description: Unified backend API for retrieving weather forecast data.
+
+servers:
+  - url: /api
+
+paths:
+  /:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+
+  /forecast:
+    get:
+      summary: Retrieve forecast data
+      description: >
+        Location input is mandatory. Provide exactly one of:
+        (1) postalCode, (2) adminRegion, or (3) lat + lon (both required together).
+        Time range is mandatory. Provide exactly one of:
+        (1) from + to (both required together) or (2) timeDuration.
+
+      parameters:
+        - name: metricKeys
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+          description: Repeatable metric keys (e.g., metricKeys=temp&metricKeys=wind)
+
+        # --- Location group (exactly one group required) ---
+        - name: postalCode
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: adminRegion
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: lat
+          in: query
+          required: false
+          schema:
+            type: number
+          description: Required together with lon if using GPS location.
+
+        - name: lon
+          in: query
+          required: false
+          schema:
+            type: number
+          description: Required together with lat if using GPS location.
+
+        # --- Time range group (exactly one group required) ---
+        - name: from
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+            example: "2021-01-01T00:00:00.000Z"
+          description: Required together with to if using explicit time range.
+
+        - name: to
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date-time
+            example: "2021-01-01T00:00:00.000Z"
+          description: Required together with from if using explicit time range.
+
+        - name: timeDuration
+          in: query
+          required: false
+          schema:
+            type: string
+            example: P+1d
+          description: >
+            Time duration relative to the current time.
+            Examples:
+            - P+1d: next 24 hours
+            - P+7d: next 7 days
+
+      x-constraints:
+        location:
+          oneOf:
+            - required: [postalCode]
+            - required: [adminRegion]
+            - required: [lat, lon]
+        timeRange:
+          oneOf:
+            - required: [from, to]
+            - required: [timeDuration]
+
+      responses:
+        "200":
+          description: Forecast returned
+        "400":
+          description: Validation error (location/time range)
+        "503":
+          description: Upstream unavailable
+        "504":
+          description: Upstream timeout
+        "500":
+          description: Internal error
+
+  /current-measurement:
+    get:
+      summary: Retrieve current measurements
+      description: >
+        Location input is mandatory. Provide exactly one of:
+        (1) postalCode, (2) adminRegion, or (3) lat + lon (both required together).
+      parameters:
+        - name: metricKeys
+          in: query
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+          description: Repeatable metric keys (e.g., metricKeys=temp&metricKeys=wind)
+
+        - name: postalCode
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: adminRegion
+          in: query
+          required: false
+          schema:
+            type: string
+
+        - name: lat
+          in: query
+          required: false
+          schema:
+            type: number
+          description: Required together with lon if using GPS location.
+
+        - name: lon
+          in: query
+          required: false
+          schema:
+            type: number
+          description: Required together with lat if using GPS location.
+
+      x-constraints:
+        location:
+          oneOf:
+            - required: [postalCode]
+            - required: [adminRegion]
+            - required: [lat, lon]
+
+      responses:
+        "200":
+          description: Measurements returned
+        "400":
+          description: Validation error (location)
+        "503":
+          description: Upstream unavailable
+        "504":
+          description: Upstream timeout
+        "500":
+          description: Internal error
+
+  /metadata/admin-regions:
+    get:
+      summary: List administrative regions
+      responses:
+        "200":
+          description: List returned
+
+  /metadata/postal-regions:
+    get:
+      summary: List postal regions
+      responses:
+        "200":
+          description: List returned
+
+  /metadata/weather-parameters:
+    get:
+      summary: List weather parameters
+      responses:
+        "200":
+          description: List returned
+
+  /metadata/weather-codes:
+    get:
+      summary: List weather codes
+      responses:
+        "200":
+          description: List returned

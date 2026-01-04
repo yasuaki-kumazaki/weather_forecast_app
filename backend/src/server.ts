@@ -6,6 +6,10 @@ import { createContainer } from "./container";
 import { errorHandler } from "./middlewares/errorHandler";
 import { createApiRouter } from "./routes";
 
+import path from "path";
+import swaggerUi from "swagger-ui-express";
+import YAML from "yamljs";
+
 dotenv.config();
 
 const app = express();
@@ -14,6 +18,9 @@ app.use(cors());
 app.use(express.json());
 const container = createContainer();
 app.use("/api", createApiRouter(container.controllers));
+
+const swaggerDocument = YAML.load(path.join(__dirname, "../docs/openapi.yaml"));
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.use((req, res) => {
   return res.status(404).json({
