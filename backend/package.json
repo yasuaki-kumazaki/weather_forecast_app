@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "dist/src/server.js",
   "scripts": {
-    "build": "tsc && cp -r src/docs dist/docs",
+    "build": "tsc && cp -r docs dist/docs",
     "seed": "ts-node prisma/seed.ts",
     "start": "npm run build && npx prisma migrate deploy && npx prisma db seed && node dist/src/server.js",
     "dev": "npx prisma generate --schema=./prisma/schema.prisma && nodemon -L --watch src --exec ts-node src/server.ts",
