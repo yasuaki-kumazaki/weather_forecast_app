@@ -24,20 +24,23 @@ export function errorHandler(
     return sendError(res, err.code, err.message, err.status, err.details);
   }
 
-  // External API client errors -> map to 5xx consistently
+  // External API client errors -> log details, return a generic message
   if (err instanceof ApiClientError) {
-    const status =
-      err.statusCode === 401 || err.statusCode === 403
-        ? 502
-        : err.statusCode === 429
-        ? 503
-        : err.statusCode && err.statusCode >= 500
-        ? 503
-        : 503;
+    const isAuthFailure = err.statusCode === 401 || err.statusCode === 403;
+    const status = isAuthFailure ? 502 : 503;
 
-    return sendError(res, "UPSTREAM_ERROR", err.message, status, {
+    console.error("[UPSTREAM_ERROR]", {
       upstreamStatus: err.statusCode,
+      message: err.message,
+      hint: isAuthFailure ? "Check provider credentials" : undefined,
     });
+
+    return sendError(
+      res,
+      "UPSTREAM_ERROR",
+      "Weather provider is currently unavailable.",
+      status
+    );
   }
 
   // Prisma errors -> avoid leaking internals
