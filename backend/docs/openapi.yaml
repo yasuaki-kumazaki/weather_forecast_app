@@ -2,7 +2,12 @@ openapi: 3.0.3
 info:
   title: Weather Forecast Integration API
   version: "1.0"
-  description: Unified backend API for retrieving weather forecast data.
+  description:  |
+    Unified backend API for retrieving weather forecast data.
+
+    **Note:** Forecast and current-measurement endpoints are currently unavailable
+    because the thesis-period Aimpulse API credentials have expired.
+    Health and metadata endpoints are still live.
 
 servers:
   - url: /api
