@@ -1,5 +1,8 @@
 # Weather Forecast Integration Backend
 
+> [!NOTE]
+> Forecast and current-measurement endpoints are currently unavailable because the thesis-period Aimpulse API credentials have expired. Health and metadata endpoints are still live.
+
 ## Overview
 
 This repository contains a backend service that provides a unified, machine-readable
